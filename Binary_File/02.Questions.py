@@ -160,7 +160,7 @@ def Update():
 
     f1.close()
 
-# ---------------Method II--------------------
+# ---------------Method II-A-------------------
 import os
 def Update():
     f = open("RESOURCES.DAT" , "rb")
@@ -183,6 +183,29 @@ def Update():
     f1.close()
 
     os.replace("TEMP.DAT","RESOURCES.DAT")
+
+#-------------------Method II-A----------------
+import pickle
+import os
+
+def Update():
+    f = open("RESOURCES.DAT" , "rb")
+    f1 = open("TEMP.DAT" , "wb")
+
+    try:
+        while True:
+            record = pickle.load(f)
+            record = record[0:3] + (record[3]+500,)
+
+            pickle.dump(record , f1)
+
+    except EOFError:
+        pass
+
+    f.close()
+    f1.close()
+
+    os.replace("TEMP.DAT" , "RESOURCES.DAT")
 
 #--------------Method III----------------------
 
