@@ -52,11 +52,10 @@ pickle.dump(data, f)
 f.close()
 
 
-# Syntax:
-# pickle.dump(object, file)
+# SYNTAX: pickle.dump(object, file)
 
 
-# Example:
+# EXAMPLE: Writing a student dictionary to a binary file.
 
 student = {
     "Name": "Rahul",
@@ -70,8 +69,7 @@ pickle.dump(student, f)
 f.close()
 
 
-# IMPORTANT:
-# dump() -> WRITE an object into a binary file.
+# IMPORTANT: dump() writes a Python object into a binary file.
 
 
 # ------------------------------------------------------------
@@ -91,12 +89,10 @@ print(data)
 f.close()
 
 
-# Syntax:
-# pickle.load(file)
+# SYNTAX: pickle.load(file)
 
 
-# IMPORTANT:
-# load() -> READ one object from a binary file.
+# IMPORTANT: load() reads one object from a binary file.
 
 
 # ------------------------------------------------------------
@@ -110,7 +106,7 @@ f.close()
 # Binary File ---> Python object
 
 
-# Example:
+# EXAMPLE: Store a list, then read it back from a binary file.
 
 data = [10, 20, 30]
 
@@ -163,10 +159,7 @@ print(x)
 f.close()
 
 
-# Output:
-# 10
-# 20
-# 30
+# OUTPUT: 10, 20, 30
 
 
 # ------------------------------------------------------------
@@ -176,7 +169,7 @@ f.close()
 # If we keep using pickle.load() after all objects
 # have been read, EOFError occurs.
 
-# Example:
+# EXAMPLE: Read objects repeatedly until the end of the file.
 
 f = open("data.dat", "rb")
 
@@ -191,7 +184,7 @@ except EOFError:
 f.close()
 
 
-# This is a VERY IMPORTANT pattern for CBSE questions.
+# IMPORTANT: This is a frequently used pattern in CBSE questions.
 
 
 # ------------------------------------------------------------
@@ -221,8 +214,7 @@ f.close()
 # 9. SEARCHING A BINARY FILE
 # ------------------------------------------------------------
 
-# Example:
-# Find students whose marks are greater than 90.
+# EXAMPLE: Find students whose marks are greater than 90.
 
 import pickle
 
@@ -268,15 +260,10 @@ print("Number of records =", count)
 # 11. MODIFYING / UPDATING A BINARY FILE
 # ------------------------------------------------------------
 
-# A common CBSE method is:
-#
-# 1. Read records from the original file
-# 2. Modify the required record
-# 3. Write records into a temporary file
-# 4. Replace the original file
+# NOTE: A common CBSE method is to read the original records, modify the required record, write all records to a temporary file, and replace the original file.
 
 
-# Example idea:
+# EXAMPLE: Update the marks of the student whose roll number is 5.
 
 import pickle
 
@@ -299,8 +286,7 @@ f.close()
 temp.close()
 
 
-# The original file can then be replaced with temp file
-# using os module.
+# NOTE: The original file can be replaced with the temporary file using the os module.
 
 
 # ------------------------------------------------------------
@@ -314,8 +300,7 @@ import os
 os.replace("temp.dat", "student.dat")
 
 
-# Syntax:
-# os.replace(source, destination)
+# SYNTAX: os.replace(source, destination)
 
 
 # ------------------------------------------------------------
@@ -331,7 +316,7 @@ print(f.tell())
 f.close()
 
 
-# Example:
+# EXAMPLE: Check the file pointer position before and after reading.
 
 f = open("data.dat", "rb")
 
@@ -344,9 +329,7 @@ print(f.tell())
 f.close()
 
 
-# NOTE:
-# With binary files, tell() gives the current position
-# of the file pointer in bytes.
+# NOTE: In binary files, tell() returns the file pointer position in bytes.
 
 
 # ------------------------------------------------------------
@@ -355,9 +338,7 @@ f.close()
 
 # seek() moves the file pointer to a specified position.
 
-# Syntax:
-
-# file.seek(position)
+# SYNTAX: file.seek(position)
 
 
 f = open("data.dat", "rb")
@@ -371,7 +352,7 @@ print(data)
 f.close()
 
 
-# seek(0) moves the file pointer to the beginning.
+# NOTE: seek(0) moves the file pointer to the beginning.
 
 
 # ------------------------------------------------------------
@@ -397,13 +378,10 @@ f.close()
 
 f = open("data.dat", "rb")
 
-# File pointer starts at the beginning.
-
-# Reading data moves the pointer forward.
-
-# seek() can move the pointer to another position.
-
-# tell() tells us the current position.
+# NOTE: The file pointer starts at the beginning when the file is opened.
+# NOTE: Reading data moves the file pointer forward.
+# NOTE: seek() moves the file pointer to another position.
+# NOTE: tell() returns the current file pointer position.
 
 
 # ------------------------------------------------------------
@@ -438,13 +416,12 @@ f = open("data.dat", "rb")
 pickle.dump(data, f)
 
 
-# NOT:
+# WARNING: Do not use f.write(data) to store a Python object in a binary file.
 
 f.write(data)
 
 
-# because write() expects bytes when the file
-# is opened in binary mode.
+# WARNING: write() expects bytes when the file is opened in binary mode.
 
 
 # ------------------------------------------------------------
@@ -475,8 +452,7 @@ print(data)
 f.close()
 
 
-# Output:
-# b'Hello'
+# OUTPUT: b'Hello'
 
 
 # ------------------------------------------------------------
@@ -586,24 +562,7 @@ f.close()
 # 25. DELETING A RECORD
 # ------------------------------------------------------------
 
-# Binary files are generally not modified directly
-# record-by-record.
-#
-# Instead:
-#
-# Original File
-#       |
-#       v
-# Read each record
-#       |
-#       v
-# Skip unwanted record
-#       |
-#       v
-# Write remaining records to temporary file
-#       |
-#       v
-# Replace original file
+# NOTE: To delete a record, read the original file, skip the unwanted record, write the remaining records to a temporary file, and replace the original file.
 
 
 # ------------------------------------------------------------

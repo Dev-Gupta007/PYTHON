@@ -1,0 +1,43 @@
+
+{
+    "python-envs.defaultEnvManager": "ms-python.python:system",
+
+
+"better-comments.tags": [
+    {
+        "tag": "NOTE:",
+        "color": "#DCDCAA",
+        "bold": false,
+        "italic": false,
+        "underline": false,
+        "strikethrough": false,
+        "backgroundColor": "transparent"
+    },
+    {
+        "tag": "IMPORTANT:",
+        "color": "#C586C0",
+        "bold": false
+    },
+    {
+        "tag": "EXAMPLE:",
+        "color": "#4FC1FF",
+        "bold": false
+    },
+    {
+        "tag": "WARNING:",
+        "color": "#F44747",
+        "bold": false
+    },
+    {
+        "tag": "SYNTAX:",
+        "color": "#DCDCAA",
+        "bold": false
+    },
+    {
+        "tag": "OUTPUT:",
+        "color": "#CE9178",
+        "bold": false
+    }
+],
+"python.terminal.useEnvFile": true
+}
