@@ -183,3 +183,30 @@ def Update():
     f1.close()
 
     os.replace("TEMP.DAT","RESOURCES.DAT")
+
+#--------------Method III----------------------
+
+def Update():
+    f = open("RESOURCES.DAT", "rb+")
+
+    try:
+        while True:
+            pos = f.tell()
+
+            records = pickle.load(f)
+
+            records = records[0:3] + (records[3] + 500,)
+
+            f.seek(pos)
+            pickle.dump(records, f)
+
+            f.seek(0, 1)
+
+    except EOFError:
+        pass
+
+    f.close()
+
+"""WARNING: This in-place approach is safe only when the updated pickled record 
+occupies the same number of bytes as the original. Since the integer is increasing, 
+its pickle size could change. For a fully reliable solution, rewriting the file is preferable."""
